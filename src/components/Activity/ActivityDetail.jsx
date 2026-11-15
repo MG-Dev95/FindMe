@@ -6,7 +6,7 @@ import {
     FormLabel,
     TextField,
   } from "@mui/material";
-  import axios from "axios";
+  import api from "../../api";
   import React, { useEffect, useState } from "react";
   import { useNavigate, useParams } from "react-router-dom";
   
@@ -17,17 +17,17 @@ import {
     const history = useNavigate();
     useEffect(() => {
       const fetchHandler = async () => {
-        await axios
-          .get(`http://localhost:3000/activitys/${id}`)
+        await api
+          .get(`/activitys/${id}`)
           .then((res) => res.data)
-          .then((data) => setInputs(data.activity));
+          .then((data) => { setInputs(data.activity); setChecked(Boolean(data.activity.available)); });
       };
       fetchHandler();
     }, [id]);
   
     const sendRequest = async () => {
-      await axios
-        .put(`http://localhost:3000/activitys/${id}`, {
+      await api
+        .put(`/activitys/${id}`, {
           kategorie: String(inputs.kategorie),
           ort: String(inputs.ort),
           personen: Number(inputs.personen),
@@ -38,7 +38,7 @@ import {
     };
     const handleSubmit = (e) => {
       e.preventDefault();
-      sendRequest().then(() => history("/activitys"));
+      sendRequest().then(() => history("/activitys")).catch((err) => alert(err.response?.data?.message || "Aktualisierung fehlgeschlagen."));
     };
     const handleChange = (e) => {
       setInputs((prevState) => ({
