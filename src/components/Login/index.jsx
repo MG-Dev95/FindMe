@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../api";
 import "../Login/styles.css";
 import {Link} from "react-router-dom";
 import { useState } from "react";
@@ -18,8 +18,7 @@ const Signup = () => {
     const handleSubmit = async (e) =>{
         e.preventDefault();
         try{
-            const url = "http://localhost:3000/api/auth";
-            const {data:res} = await axios.post(url, data);
+            const {data:res} = await api.post("/api/auth", data);
             localStorage.setItem("token", res.data);
             window.location = "/";
 
