@@ -1,6 +1,6 @@
 import {Button, Checkbox, FormControlLabel, FormLabel, TextField} from "@mui/material";
 import { Box } from "@mui/system";
-import axios from "axios";
+import api from "../api";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AppBar, Tab, Tabs, Toolbar} from "@mui/material";
@@ -27,8 +27,8 @@ import { NavLink } from "react-router-dom";
     };
   
     const sendRequest = async () => {
-      await axios
-        .post("http://localhost:3000/activitys", {
+      await api
+        .post("/activitys", {
           kategorie: String(inputs.kategorie),
           ort: String(inputs.ort),
           personen: Number(inputs.personen),
@@ -41,7 +41,7 @@ import { NavLink } from "react-router-dom";
     const handleSubmit = (e) => {
       e.preventDefault();
       console.log(inputs, checked);
-      sendRequest().then(() => history("/activitys"));
+      sendRequest().then(() => history("/activitys")).catch((err) => alert(err.response?.data?.message || "Aktivitaet konnte nicht erstellt werden."));
     };
     
    const handleLogout = () => {
