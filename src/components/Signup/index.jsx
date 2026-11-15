@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../api";
 import "../Signup/styles.css";
 import {Link} from "react-router-dom";
 import { useState } from "react";
@@ -24,8 +24,7 @@ const Signup = () => {
     const handleSubmit = async (e) =>{
         e.preventDefault();
         try{
-            const url = "http://localhost:3000/api/users";
-            const {data:res} = await axios.post(url, data);
+            const {data:res} = await api.post("/api/users", data);
             setMsg(res.message);
          
 
