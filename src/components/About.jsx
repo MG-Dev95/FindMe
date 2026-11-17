@@ -45,7 +45,7 @@ const About = () => {
       <Box  display="flex" flexDirection="column" alignItems="center">
         <Typography  sx={{ fontFamily: "fantasy", color: "#3bb19b" }} variant="h2">
           Full-Stack MERN Application
-          By Kawan Osei Mago
+          By Mago
         </Typography>
         <Button
           LinkComponent={Link}
